@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tricia Exclusive Ltd — Find Your Dream Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' },
+                        surface: { 50:'#fafafa',100:'#f5f5f5',200:'#e5e5e5',300:'#d4d4d4',400:'#a3a3a3',500:'#737373',600:'#525252',700:'#404040',800:'#262626',900:'#171717' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#fff;color:#171717;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+        /* Scrollbar */
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#f5f5f5}
+        ::-webkit-scrollbar-thumb{background:#f97316;border-radius:3px}
+
+        /* Hero BG */
+        .hero-bg{position:absolute;inset:0;background:url('https://picsum.photos/seed/luxuryvilla/1920/1080.jpg') center/cover no-repeat;filter:brightness(0.35);transform:scale(1.05);z-index:0}
+        .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.7) 100%)}
+
+        /* Card */
+        .card{background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:16px;transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.08)}
+
+        /* Property card img hover */
+        .prop-img{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+        .card:hover .prop-img{transform:scale(1.06)}
+        .card:hover .prop-overlay{opacity:1}
+        .prop-overlay{opacity:0;transition:opacity .35s ease}
+
+        /* Tags */
+        .tag-sale{background:#f97316;color:#fff}
+        .tag-rent{background:#2563eb;color:#fff}
+        .tag-featured{background:#16a34a;color:#fff}
+
+        /* Section title */
+        .sec-sub{color:#f97316;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+        .sec-title{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:600;line-height:1.15;letter-spacing:-.03em;color:#171717}
+
+        /* Inputs */
+        .inp{background:#f5f5f5;border:1px solid rgba(0,0,0,0.06);color:#171717;padding:13px 16px;border-radius:12px;font-size:.875rem;width:100%;outline:none;transition:all .25s}
+        .inp::placeholder{color:#a3a3a3}
+        .inp:focus{border-color:#f97316;background:#fff;box-shadow:0 0 0 3px rgba(249,115,22,.1)}
+
+        .sel{background:#f5f5f5;border:1px solid rgba(0,0,0,0.06);color:#737373;padding:13px 36px 13px 16px;border-radius:12px;font-size:.875rem;width:100%;outline:none;appearance:none;cursor:pointer;transition:all .25s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a3a3a3' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+        .sel:focus{border-color:#f97316;background:#fff;box-shadow:0 0 0 3px rgba(249,115,22,.1)}
+        .sel option{background:#fff;color:#171717}
+
+        /* Tab btn */
+        .tab-btn{padding:9px 24px;border-radius:10px;font-weight:500;font-size:.875rem;transition:all .25s;cursor:pointer;border:none;color:#737373;background:transparent}
+        .tab-btn.active{background:#f97316;color:#fff;box-shadow:0 4px 16px rgba(249,115,22,.25)}
+        .tab-btn:not(.active):hover{color:#171717;background:rgba(0,0,0,.04)}
+
+        /* Advanced panel */
+        .adv-panel{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0}
+        .adv-panel.open{max-height:500px;opacity:1}
+
+        /* Range */
+        input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:#e5e5e5;border-radius:2px;outline:none}
+        input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:#f97316;border-radius:50%;cursor:pointer;box-shadow:0 0 8px rgba(249,115,22,.35)}
+
+        /* Checkbox */
+        .chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:.8rem;color:#737373;transition:color .2s}
+        .chk:hover{color:#171717}
+        .chk input{display:none}
+        .chk .box{width:17px;height:17px;border:1.5px solid #d4d4d4;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+        .chk input:checked+.box{background:#f97316;border-color:#f97316}
+        .chk input:checked+.box svg{opacity:1}
+        .chk .box svg{opacity:0;transition:opacity .2s}
+
+        /* Service card */
+        .svc-card{transition:all .4s}
+        .svc-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+        .svc-card:hover .svc-icon{background:#fff7ed;border-color:#fed7aa}
+        .svc-card:hover .svc-icon i{color:#f97316}
+        .svc-icon{transition:all .35s}
+
+        /* Blog card */
+        .blog-card{transition:all .4s}
+        .blog-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(0,0,0,.07)}
+        .blog-card:hover .blog-img{transform:scale(1.05)}
+        .blog-img{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+
+        /* Partners */
+        .ptr-track{display:flex;gap:2.5rem;animation:scrollPtr 28s linear infinite}
+        .ptr-track:hover{animation-play-state:paused}
+        @keyframes scrollPtr{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        /* Modal */
+        .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
+        .modal-bg.open{display:flex}
+
+        /* Toast */
+        .toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;padding:12px 20px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 12px 30px rgba(0,0,0,.12);transform:translateY(120%);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);font-size:.875rem}
+        .toast.show{transform:translateY(0);opacity:1}
+
+        /* Fade up */
+        .fu{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.4,0,.2,1)}
+        .fu.vis{opacity:1;transform:translateY(0)}
+
+        /* Nav dropdown */
+        .ndrop{position:relative}
+        .ndrop-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);min-width:200px;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:6px 0;opacity:0;visibility:hidden;transition:all .2s;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+        .ndrop:hover .ndrop-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+        .ndrop-menu a{display:block;padding:9px 18px;font-size:.82rem;color:#525252;transition:all .15s;text-decoration:none}
+        .ndrop-menu a:hover{color:#f97316;background:#fff7ed;padding-left:22px}
+
+        /* Mobile menu */
+        .mob-menu{position:fixed;inset:0;background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+        .mob-menu.open{transform:translateX(0)}
+
+        /* Back top */
+        .btt{position:fixed;bottom:1.5rem;right:1.5rem;z-index:50;width:42px;height:42px;border-radius:12px;background:#f97316;color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px);transition:all .3s;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(249,115,22,.3)}
+        .btt.show{opacity:1;transform:translateY(0)}
+        .btt:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,.4)}
+
+        /* Glow line */
+        .glow-line{height:1px;background:linear-gradient(to right,transparent,rgba(249,115,22,.25),transparent)}
+
+        /* Divider */
+        .divider{height:1px;background:rgba(0,0,0,.06)}
+
+        /* Mobile accordion */
+        .mob-acc{max-height:0;overflow:hidden;transition:max-height .3s ease}
+        .mob-acc.open{max-height:300px}
+        .mob-acc-arrow{transition:transform .25s}
+        .mob-acc-arrow.rot{transform:rotate(180deg)}
+    </style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-lg border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-[72px]">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="home" class="w-[18px] h-[18px] text-white"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="text-sm font-semibold text-surface-900 tracking-tight block">Tricia</span>
+                    <span class="text-[10px] text-brand-500 font-semibold tracking-wider uppercase">Exclusive Ltd</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-0.5">
+                <div class="ndrop">
+                    <button class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50 flex items-center gap-1">Home <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-40"></i></button>
+                    <div class="ndrop-menu">
+                        <a href="#">Home Image</a><a href="#">Home Video</a><a href="#">Home Map</a><a href="#">Home Slider</a><a href="#">Home Dark</a><a href="#">Home Minimal</a>
+                    </div>
+                </div>
+                <div class="ndrop">
+                    <button class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50 flex items-center gap-1">Listing <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-40"></i></button>
+                    <div class="ndrop-menu">
+                        <a href="#">Grid View</a><a href="#">List View</a><a href="#">Half Map</a><a href="#">Top Map</a><a href="#">Agent View</a>
+                    </div>
+                </div>
+                <a href="#" class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50">Property</a>
+                <div class="ndrop">
+                    <button class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50 flex items-center gap-1">Pages <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-40"></i></button>
+                    <div class="ndrop-menu">
+                        <a href="#">About Us</a><a href="#">Pricing</a><a href="#">FAQ</a><a href="#">Dashboard</a><a href="#">404</a>
+                    </div>
+                </div>
+                <a href="#blog" class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50">Blog</a>
+                <a href="#footer" class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors rounded-lg hover:bg-surface-50">Contact</a>
+            </div>
+
+            <!-- Right -->
+            <div class="hidden lg:flex items-center gap-2.5">
+                <div class="ndrop">
+                    <button class="flex items-center gap-1.5 px-3 py-2 text-sm text-surface-500 hover:text-surface-900 rounded-lg hover:bg-surface-50 transition-colors"><i data-lucide="globe" class="w-4 h-4"></i>ENG <i data-lucide="chevron-down" class="w-3 h-3 opacity-40"></i></button>
+                    <div class="ndrop-menu" style="min-width:130px;right:0;left:auto;transform:translateY(6px)">
+                        <a href="#" class="text-brand-500 font-medium">English</a><a href="#">Français</a><a href="#">Español</a><a href="#">Deutsch</a>
+                    </div>
+                </div>
+                <button onclick="openModal()" class="px-3.5 py-2 text-sm text-surface-600 hover:text-surface-900 transition-colors">Sign In</button>
+                <a href="#" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium rounded-xl transition-all shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30">Add Listing</a>
+                <div class="ndrop">
+                    <button class="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl hover:bg-surface-50 transition-colors">
+                        <img src="https://picsum.photos/seed/triciauser/80/80.jpg" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-100" alt="">
+                        <span class="text-sm text-surface-600">Mary</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-surface-400"></i>
+                    </button>
+                    <div class="ndrop-menu" style="right:0;left:auto;transform:translateY(6px)">
+                        <a href="#"><i data-lucide="user" class="w-4 h-4 inline mr-2 opacity-50"></i>Edit Profile</a>
+                        <a href="#"><i data-lucide="plus-circle" class="w-4 h-4 inline mr-2 opacity-50"></i>Add Property</a>
+                        <a href="#"><i data-lucide="credit-card" class="w-4 h-4 inline mr-2 opacity-50"></i>Payments</a>
+                        <a href="#"><i data-lucide="lock" class="w-4 h-4 inline mr-2 opacity-50"></i>Change Password</a>
+                        <a href="#" class="text-red-500 hover:!text-red-600"><i data-lucide="log-out" class="w-4 h-4 inline mr-2"></i>Log Out</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile hamburger -->
+            <button onclick="toggleMob()" class="lg:hidden p-2 rounded-lg hover:bg-surface-50 transition-colors -mr-2">
+                <i data-lucide="menu" class="w-6 h-6 text-surface-700"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobMenu" class="mob-menu lg:hidden">
+    <div class="flex flex-col min-h-screen">
+        <!-- Header -->
+        <div class="flex items-center justify-between px-4 h-16 border-b border-surface-100">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center"><i data-lucide="home" class="w-[18px] h-[18px] text-white"></i></div>
+                <div class="leading-tight"><span class="text-sm font-semibold text-surface-900 block">Tricia</span><span class="text-[10px] text-brand-500 font-semibold tracking-wider uppercase">Exclusive Ltd</span></div>
+            </a>
+            <button onclick="toggleMob()" class="p-2 rounded-lg hover:bg-surface-50"><i data-lucide="x" class="w-6 h-6 text-surface-700"></i></button>
+        </div>
+        <!-- Links -->
+        <div class="flex-1 overflow-y-auto px-4 py-4">
+            <!-- Accordion items -->
+            <div class="mb-1">
+                <button onclick="toggleAcc(this)" class="w-full flex items-center justify-between px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50">Home <i data-lucide="chevron-down" class="w-4 h-4 text-surface-400 mob-acc-arrow"></i></button>
+                <div class="mob-acc pl-4"><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Home Image</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Home Video</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Home Map</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Home Slider</a></div>
+            </div>
+            <div class="mb-1">
+                <button onclick="toggleAcc(this)" class="w-full flex items-center justify-between px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50">Listing <i data-lucide="chevron-down" class="w-4 h-4 text-surface-400 mob-acc-arrow"></i></button>
+                <div class="mob-acc pl-4"><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Grid View</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">List View</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Half Map</a></div>
+            </div>
+            <a href="#" class="block px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50">Property</a>
+            <div class="mb-1">
+                <button onclick="toggleAcc(this)" class="w-full flex items-center justify-between px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50">Pages <i data-lucide="chevron-down" class="w-4 h-4 text-surface-400 mob-acc-arrow"></i></button>
+                <div class="mob-acc pl-4"><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">About Us</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">Pricing</a><a href="#" class="block px-3 py-2.5 text-sm text-surface-500 hover:text-brand-500 rounded-lg hover:bg-surface-50">FAQ</a></div>
+            </div>
+            <a href="#blog" class="block px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50" onclick="toggleMob()">Blog</a>
+            <a href="#footer" class="block px-3 py-3 text-base font-medium text-surface-800 rounded-xl hover:bg-surface-50" onclick="toggleMob()">Contact</a>
+        </div>
+        <!-- Bottom actions -->
+        <div class="px-4 py-4 border-t border-surface-100 flex flex-col gap-2.5">
+            <button onclick="openModal();toggleMob()" class="w-full py-3 rounded-xl border border-surface-200 text-surface-700 hover:bg-surface-50 transition-colors text-sm font-medium">Sign In</button>
+            <a href="#" class="w-full py-3 rounded-xl bg-brand-500 text-white text-center font-medium text-sm hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/20">Add Listing</a>
+        </div>
+    </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-[100svh] flex items-center overflow-hidden">
+    <div class="hero-bg"></div>
+    <div class="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-brand-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <div class="text-center max-w-2xl mx-auto mb-10 fu">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-5 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-[11px] text-white/80 font-medium tracking-wide">Over 1 Million Properties Available</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-white mb-4">
+                Find Your<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-500">Dream House</span>
+            </h1>
+            <p class="text-sm sm:text-base text-white/60 max-w-lg mx-auto leading-relaxed">
+                Discover the perfect property from our extensive collection of homes, apartments, and villas worldwide.
+            </p>
+        </div>
+
+        <!-- Search -->
+        <div class="max-w-5xl mx-auto fu" style="transition-delay:.12s">
+            <div class="bg-white/[.95] backdrop-blur-xl rounded-2xl p-3 sm:p-4 shadow-2xl shadow-black/10">
+                <div class="flex items-center gap-2 mb-3.5">
+                    <button class="tab-btn active" onclick="switchTab(this)">For Sale</button>
+                    <button class="tab-btn" onclick="switchTab(this)">For Rent</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+                    <div class="lg:col-span-3"><input type="text" class="inp" placeholder="Enter keyword..."></div>
+                    <div class="lg:col-span-3">
+                        <select class="sel"><option>Property Type</option><option>Family House</option><option>Apartment</option><option>Condo</option><option>Villa</option><option>Townhouse</option></select>
+                    </div>
+                    <div class="lg:col-span-3">
+                        <select class="sel"><option>Location</option><option>Los Angeles</option><option>New York</option><option>Chicago</option><option>Miami</option><option>San Francisco</option><option>Houston</option></select>
+                    </div>
+                    <div class="lg:col-span-3 flex gap-2">
+                        <button onclick="toggleAdv()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-surface-200 text-sm text-surface-500 hover:text-surface-800 hover:bg-surface-50 transition-all">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span class="hidden sm:inline">Advanced</span>
+                        </button>
+                        <button onclick="showToast('Searching properties...')" class="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-medium text-sm transition-all shadow-lg shadow-brand-500/20">
+                            <i data-lucide="search" class="w-4 h-4"></i>Search
+                        </button>
+                    </div>
+                </div>
+                <!-- Advanced -->
+                <div id="advPanel" class="adv-panel">
+                    <div class="glow-line my-3.5"></div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3.5">
+                        <div><label class="text-[11px] text-surface-400 mb-1.5 block font-medium">Bedrooms</label><select class="sel text-sm !py-2.5"><option>Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+                        <div><label class="text-[11px] text-surface-400 mb-1.5 block font-medium">Bathrooms</label><select class="sel text-sm !py-2.5"><option>Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+                        <div><label class="text-[11px] text-surface-400 mb-1.5 block font-medium">Min: <span id="minPV" class="text-brand-500">$0</span></label><input type="range" min="0" max="600000" value="0" step="10000" oninput="document.getElementById('minPV').textContent='$'+Number(this.value).toLocaleString()"></div>
+                        <div><label class="text-[11px] text-surface-400 mb-1.5 block font-medium">Max: <span id="maxPV" class="text-brand-500">$600,000</span></label><input type="range" min="0" max="600000" value="600000" step="10000" oninput="document.getElementById('maxPV').textContent='$'+Number(this.value).toLocaleString()"></div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Air Conditioning</label>
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Pool</label>
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Heating</label>
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Laundry</label>
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Gym</label>
+                        <label class="chk"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>WiFi</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="max-w-xl mx-auto mt-10 grid grid-cols-3 gap-4 text-center fu" style="transition-delay:.25s">
+            <div><div class="text-xl sm:text-2xl font-semibold text-white" data-count="15000">0</div><div class="text-[10px] sm:text-xs text-white/40 mt-0.5">Properties</div></div>
+            <div><div class="text-xl sm:text-2xl font-semibold text-white" data-count="8500">0</div><div class="text-[10px] sm:text-xs text-white/40 mt-0.5">Happy Clients</div></div>
+            <div><div class="text-xl sm:text-2xl font-semibold text-white" data-count="320">0</div><div class="text-[10px] sm:text-xs text-white/40 mt-0.5">Expert Agents</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOR SALE ============ -->
+<section class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-surface-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 fu">
+            <div><p class="sec-sub mb-1.5">Properties</p><h2 class="sec-title">For Sale</h2></div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm text-surface-500 hover:text-brand-500 transition-colors group">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="saleGrid"></div>
+    </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12 fu"><p class="sec-sub mb-1.5">Why</p><h2 class="sec-title">Choose Us</h2></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="svc-card card p-6 sm:p-8 text-center fu" style="transition-delay:.05s">
+                <div class="svc-icon w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center mx-auto mb-5"><i data-lucide="building-2" class="w-6 h-6 text-brand-400"></i></div>
+                <h3 class="text-base font-semibold text-surface-900 mb-2.5">Wide Range of Properties</h3>
+                <p class="text-sm text-surface-500 leading-relaxed">Browse through thousands of properties including houses, apartments, condos, and villas across multiple locations worldwide.</p>
+            </div>
+            <div class="svc-card card p-6 sm:p-8 text-center fu" style="transition-delay:.1s">
+                <div class="svc-icon w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center mx-auto mb-5"><i data-lucide="shield-check" class="w-6 h-6 text-brand-400"></i></div>
+                <h3 class="text-base font-semibold text-surface-900 mb-2.5">Trusted by Thousands</h3>
+                <p class="text-sm text-surface-500 leading-relaxed">Join over 8,500 happy clients who found their dream homes through our trusted platform with verified listings.</p>
+            </div>
+            <div class="svc-card card p-6 sm:p-8 text-center fu" style="transition-delay:.15s">
+                <div class="svc-icon w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center mx-auto mb-5"><i data-lucide="wallet" class="w-6 h-6 text-brand-400"></i></div>
+                <h3 class="text-base font-semibold text-surface-900 mb-2.5">Financing Made Easy</h3>
+                <p class="text-sm text-surface-500 leading-relaxed">We connect you with top lenders and provide tools to calculate mortgages, making the buying process seamless.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOR RENT ============ -->
+<section class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-surface-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 fu">
+            <div><p class="sec-sub mb-1.5">Properties</p><h2 class="sec-title">For Rent</h2></div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm text-surface-500 hover:text-brand-500 transition-colors group">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="rentGrid"></div>
+    </div>
+</section>
+
+<!-- ============ FEATURED ============ -->
+<section class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+    <div class="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-brand-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 fu">
+                <p class="sec-sub mb-1.5">Featured</p>
+                <h2 class="sec-title mb-5">Properties</h2>
+                <p class="text-sm text-surface-500 leading-relaxed mb-7">We help you find the best places and offers near you. Bring to the table win-win strategies to ensure proactive domination going forward.</p>
+                <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-medium text-sm transition-all shadow-lg shadow-brand-500/20 group">Get Started <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="card overflow-hidden fu" style="transition-delay:.05s">
+                    <div class="relative h-48 sm:h-52 overflow-hidden">
+                        <img src="https://picsum.photos/seed/feat1/600/400.jpg" class="prop-img w-full h-full object-cover" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-1.5"><span class="tag-featured px-2.5 py-1 rounded-lg text-[11px] font-semibold">Featured</span><span class="tag-sale px-2.5 py-1 rounded-lg text-[11px] font-semibold">For Sale</span></div>
+                        <div class="absolute bottom-3 left-3"><span class="text-lg font-semibold text-white">$9,000/mo</span></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-sm font-semibold text-surface-900 mb-1 hover:text-brand-500 transition-colors cursor-pointer">Real House Luxury Villa</h3>
+                        <p class="text-xs text-surface-400 flex items-center gap-1 mb-3"><i data-lucide="map-pin" class="w-3 h-3 text-brand-400"></i>Central Park South, NYC</p>
+                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-surface-500">
+                            <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-brand-300"></i>6 Beds</span>
+                            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-3.5 h-3.5 text-brand-300"></i>3 Baths</span>
+                            <span class="flex items-center gap-1"><i data-lucide="maximize-2" class="w-3.5 h-3.5 text-brand-300"></i>720 sqft</span>
+                            <span class="flex items-center gap-1"><i data-lucide="car" class="w-3.5 h-3.5 text-brand-300"></i>2 Garages</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card overflow-hidden fu" style="transition-delay:.1s">
+                    <div class="relative h-48 sm:h-52 overflow-hidden">
+                        <img src="https://picsum.photos/seed/feat2/600/400.jpg" class="prop-img w-full h-full object-cover" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-1.5"><span class="tag-featured px-2.5 py-1 rounded-lg text-[11px] font-semibold">Featured</span><span class="tag-rent px-2.5 py-1 rounded-lg text-[11px] font-semibold">For Rent</span></div>
+                        <div class="absolute bottom-3 left-3"><span class="text-lg font-semibold text-white">$3,000/mo</span></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-sm font-semibold text-surface-900 mb-1 hover:text-brand-500 transition-colors cursor-pointer">Modern Townhouse</h3>
+                        <p class="text-xs text-surface-400 flex items-center gap-1 mb-3"><i data-lucide="map-pin" class="w-3 h-3 text-brand-400"></i>Beach Ave, Santa Monica</p>
+                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-surface-500">
+                            <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-brand-300"></i>4 Beds</span>
+                            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-3.5 h-3.5 text-brand-300"></i>2 Baths</span>
+                            <span class="flex items-center gap-1"><i data-lucide="maximize-2" class="w-3.5 h-3.5 text-brand-300"></i>950 sqft</span>
+                            <span class="flex items-center gap-1"><i data-lucide="car" class="w-3.5 h-3.5 text-brand-300"></i>1 Garage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog" class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-surface-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 fu">
+            <div><p class="sec-sub mb-1.5">Articles &</p><h2 class="sec-title">Tips</h2></div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm text-surface-500 hover:text-brand-500 transition-colors group">View all <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="blog-card card overflow-hidden fu" style="transition-delay:.05s">
+                <div class="relative h-48 overflow-hidden"><img src="https://picsum.photos/seed/blog1/600/400.jpg" class="blog-img w-full h-full object-cover" alt=""><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 text-[11px] text-surface-400 mb-2.5"><span>Apr 11, 2025</span><span>·</span><span class="flex items-center gap-0.5"><i data-lucide="heart" class="w-3 h-3"></i>306</span><span class="flex items-center gap-0.5"><i data-lucide="message-circle" class="w-3 h-3"></i>34</span></div>
+                    <h3 class="text-sm font-semibold text-surface-900 mb-2 hover:text-brand-500 transition-colors cursor-pointer">Explore The World of Real Estate</h3>
+                    <p class="text-xs text-surface-500 leading-relaxed mb-4 line-clamp-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="#" class="text-xs text-brand-500 hover:text-brand-600 font-medium transition-colors">Read more...</a>
+                        <div class="flex items-center gap-1.5"><img src="https://picsum.photos/seed/author1/60/60.jpg" class="w-6 h-6 rounded-full object-cover" alt=""><span class="text-[11px] text-surface-400">Karl Smith</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card card overflow-hidden fu" style="transition-delay:.1s">
+                <div class="relative h-48 overflow-hidden"><img src="https://picsum.photos/seed/blog2/600/400.jpg" class="blog-img w-full h-full object-cover" alt=""><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 text-[11px] text-surface-400 mb-2.5"><span>May 20, 2025</span><span>·</span><span class="flex items-center gap-0.5"><i data-lucide="heart" class="w-3 h-3"></i>248</span><span class="flex items-center gap-0.5"><i data-lucide="message-circle" class="w-3 h-3"></i>22</span></div>
+                    <h3 class="text-sm font-semibold text-surface-900 mb-2 hover:text-brand-500 transition-colors cursor-pointer">Find Good Places Near You</h3>
+                    <p class="text-xs text-surface-500 leading-relaxed mb-4 line-clamp-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="#" class="text-xs text-brand-500 hover:text-brand-600 font-medium transition-colors">Read more...</a>
+                        <div class="flex items-center gap-1.5"><img src="https://picsum.photos/seed/author2/60/60.jpg" class="w-6 h-6 rounded-full object-cover" alt=""><span class="text-[11px] text-surface-400">Lisa Johnson</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card card overflow-hidden fu" style="transition-delay:.15s">
+                <div class="relative h-48 overflow-hidden"><img src="https://picsum.photos/seed/blog3/600/400.jpg" class="blog-img w-full h-full object-cover" alt=""><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2.5 text-[11px] text-surface-400 mb-2.5"><span>Jun 30, 2025</span><span>·</span><span class="flex items-center gap-0.5"><i data-lucide="heart" class="w-3 h-3"></i>412</span><span class="flex items-center gap-0.5"><i data-lucide="message-circle" class="w-3 h-3"></i>56</span></div>
+                    <h3 class="text-sm font-semibold text-surface-900 mb-2 hover:text-brand-500 transition-colors cursor-pointer">All Best Places In Town</h3>
+                    <p class="text-xs text-surface-500 leading-relaxed mb-4 line-clamp-2">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="#" class="text-xs text-brand-500 hover:text-brand-600 font-medium transition-colors">Read more...</a>
+                        <div class="flex items-center gap-1.5"><img src="https://picsum.photos/seed/author3/60/60.jpg" class="w-6 h-6 rounded-full object-cover" alt=""><span class="text-[11px] text-surface-400">Ted Williams</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto text-center mb-10 fu"><p class="sec-sub mb-1.5">Our</p><h2 class="sec-title mb-2">Partners</h2><p class="text-sm text-surface-400">The companies that represent us.</p></div>
+    <div class="relative">
+        <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+        <div class="ptr-track">
+            <div class="flex items-center gap-10 sm:gap-14 px-6 shrink-0">
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 1</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 2</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 3</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 4</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 5</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 6</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 7</div>
+            </div>
+            <div class="flex items-center gap-10 sm:gap-14 px-6 shrink-0">
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 1</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 2</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 3</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 4</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 5</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 6</div>
+                <div class="w-28 h-11 rounded-xl bg-surface-50 border border-surface-100 flex items-center justify-center text-surface-400 text-xs font-medium">Partner 7</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="pt-16 pb-8 px-4 sm:px-6 lg:px-8 bg-surface-900 text-white">
+    <div class="glow-line mb-14"></div>
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+            <div>
+                <a href="#" class="flex items-center gap-2.5 mb-5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center"><i data-lucide="home" class="w-[18px] h-[18px] text-white"></i></div>
+                    <div class="leading-tight"><span class="text-sm font-semibold text-white block">Tricia</span><span class="text-[10px] text-brand-400 font-semibold tracking-wider uppercase">Exclusive Ltd</span></div>
+                </a>
+                <p class="text-sm text-neutral-400 leading-relaxed mb-5">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum incidunt architecto soluta laboriosam.</p>
+                <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2.5 text-sm text-neutral-400"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400 mt-0.5 shrink-0"></i>95 South Park Avenue, USA</li>
+                    <li class="flex items-start gap-2.5 text-sm text-neutral-400"><i data-lucide="phone" class="w-4 h-4 text-brand-400 mt-0.5 shrink-0"></i>+456 875 369 208</li>
+                    <li class="flex items-start gap-2.5 text-sm text-neutral-400"><i data-lucide="mail" class="w-4 h-4 text-brand-400 mt-0.5 shrink-0"></i>support@triciaexclusive.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-5">Navigation</h4>
+                <div class="grid grid-cols-2 gap-x-6 gap-y-2.5">
+                    <a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Home</a><a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Agents</a>
+                    <a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Properties</a><a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">About</a>
+                    <a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Details</a><a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Blog</a>
+                    <a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Listing</a><a href="#" class="text-sm text-neutral-400 hover:text-brand-400 transition-colors">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-5">Twitter Feeds</h4>
+                <div class="space-y-3.5">
+                    <div class="flex gap-2.5"><div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="twitter" class="w-3.5 h-3.5 text-blue-400"></i></div><div><p class="text-xs text-neutral-400 leading-relaxed"><a href="#" class="text-brand-400">@triciaexclusive</a> all share them with me baby said inspet.</p><span class="text-[10px] text-neutral-600">about 5 days ago</span></div></div>
+                    <div class="flex gap-2.5"><div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="twitter" class="w-3.5 h-3.5 text-blue-400"></i></div><div><p class="text-xs text-neutral-400 leading-relaxed"><a href="#" class="text-brand-400">@triciaexclusive</a> new listings added daily. Check out the latest!</p><span class="text-[10px] text-neutral-600">about 2 days ago</span></div></div>
+                    <div class="flex gap-2.5"><div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="twitter" class="w-3.5 h-3.5 text-blue-400"></i></div><div><p class="text-xs text-neutral-400 leading-relaxed"><a href="#" class="text-brand-400">@triciaexclusive</a> trusted by thousands of happy homeowners.</p><span class="text-[10px] text-neutral-600">about 1 day ago</span></div></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-5">Newsletters</h4>
+                <p class="text-sm text-neutral-400 leading-relaxed mb-4">Sign up to get latest updates and offers.</p>
+                <form onsubmit="event.preventDefault();showToast('Subscribed successfully!');this.reset()" class="flex flex-col gap-2.5">
+                    <input type="email" required placeholder="Enter your email" class="!bg-white/5 !border-white/10 !text-white inp text-sm !py-3 !placeholder:text-neutral-500">
+                    <button type="submit" class="px-5 py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-medium transition-all shadow-lg shadow-brand-500/20">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="glow-line mb-7"></div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-neutral-600">2025 © Tricia Exclusive Ltd — All Rights Reserved.</p>
+            <div class="flex items-center gap-3">
+                <a href="#" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-500 hover:text-brand-400 hover:bg-white/10 transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                <a href="#" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-500 hover:text-brand-400 hover:bg-white/10 transition-all"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                <a href="#" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-500 hover:text-brand-400 hover:bg-white/10 transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-500 hover:text-brand-400 hover:bg-white/10 transition-all"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div id="loginModal" class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="bg-white rounded-2xl w-full max-w-md mx-0 sm:mx-4 p-6 sm:p-8 relative shadow-2xl">
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-50 flex items-center justify-center hover:bg-surface-100 transition-colors"><i data-lucide="x" class="w-4 h-4 text-surface-400"></i></button>
+        <div class="text-center mb-5">
+            <a href="#" class="inline-flex items-center gap-2 mb-3"><div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center"><i data-lucide="home" class="w-[18px] h-[18px] text-white"></i></div><div class="leading-tight"><span class="text-sm font-semibold text-surface-900 block">Tricia</span><span class="text-[10px] text-brand-500 font-semibold tracking-wider uppercase">Exclusive Ltd</span></div></a>
+            <p class="text-xs text-surface-400">Welcome back! Sign in to your account.</p>
+        </div>
+        <div class="flex gap-2.5 mb-4">
+            <button class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 text-xs font-medium hover:bg-blue-100 transition-colors"><i data-lucide="facebook" class="w-3.5 h-3.5"></i>Facebook</button>
+            <button class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 text-xs font-medium hover:bg-sky-100 transition-colors"><i data-lucide="twitter" class="w-3.5 h-3.5"></i>Twitter</button>
+        </div>
+        <div class="flex items-center gap-3 mb-4"><div class="flex-1 h-px bg-surface-100"></div><span class="text-[10px] text-surface-400 font-medium">OR</span><div class="flex-1 h-px bg-surface-100"></div></div>
+        <div class="flex mb-4 bg-surface-50 rounded-xl p-1">
+            <button class="mtab flex-1 py-2 rounded-lg text-sm font-medium transition-all active" onclick="switchMTab(this,'login')">Login</button>
+            <button class="mtab flex-1 py-2 rounded-lg text-sm font-medium transition-all text-surface-400" onclick="switchMTab(this,'register')">Register</button>
+        </div>
+        <form id="loginForm" onsubmit="event.preventDefault();showToast('Logged in!');closeModal()">
+            <div class="space-y-3">
+                <div><label class="text-[11px] text-surface-400 mb-1 block font-medium">Username or Email</label><input type="text" required class="inp text-sm" placeholder="Enter username or email"></div>
+                <div><label class="text-[11px] text-surface-400 mb-1 block font-medium">Password</label><input type="password" required class="inp text-sm" placeholder="Enter password"></div>
+                <label class="chk text-xs"><input type="checkbox"><span class="box"><svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Remember me</label>
+                <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-medium transition-all shadow-lg shadow-brand-500/20">Log In</button>
+            </div>
+            <a href="#" class="block text-center text-[11px] text-surface-400 hover:text-brand-500 transition-colors mt-3">Lost Your Password?</a>
+        </form>
+        <form id="registerForm" class="hidden" onsubmit="event.preventDefault();showToast('Registered!');closeModal()">
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-2.5"><div><label class="text-[11px] text-surface-400 mb-1 block font-medium">First Name</label><input type="text" required class="inp text-sm" placeholder="First"></div><div><label class="text-[11px] text-surface-400 mb-1 block font-medium">Last Name</label><input type="text" required class="inp text-sm" placeholder="Last"></div></div>
+                <div><label class="text-[11px] text-surface-400 mb-1 block font-medium">Email</label><input type="email" required class="inp text-sm" placeholder="Enter email"></div>
+                <div><label class="text-[11px] text-surface-400 mb-1 block font-medium">Password</label><input type="password" required class="inp text-sm" placeholder="Create password"></div>
+                <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-medium transition-all shadow-lg shadow-brand-500/20">Register</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="toast"><div class="flex items-center gap-2.5"><div class="w-5 h-5 rounded-full bg-green-50 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-green-500"></i></div><span id="toastMsg" class="text-sm text-surface-700"></span></div></div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button id="btt" class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i data-lucide="chevron-up" class="w-5 h-5"></i></button>
+
+<script>
+lucide.createIcons();
+
+// Property data
+const saleData=[
+    {img:'house1',price:'$230,000',tag:'For Sale',tagCls:'tag-sale',title:'Luxury Family House',loc:'New York City, NY',area:'720',rooms:'6',beds:'2',baths:'3',featured:false},
+    {img:'house2',price:'$485,000',tag:'For Sale',tagCls:'tag-sale',title:'Modern Apartment',loc:'Los Angeles, CA',area:'1,100',rooms:'8',beds:'4',baths:'3',featured:true},
+    {img:'house3',price:'$312,000',tag:'For Sale',tagCls:'tag-sale',title:'Beachfront Villa',loc:'San Francisco, CA',area:'950',rooms:'7',beds:'3',baths:'2',featured:false},
+    {img:'house4',price:'$175,000',tag:'For Sale',tagCls:'tag-sale',title:'Downtown Condo',loc:'Miami, FL',area:'580',rooms:'4',beds:'1',baths:'2',featured:false},
+    {img:'house5',price:'$520,000',tag:'For Sale',tagCls:'tag-sale',title:'Suburban Family Home',loc:'Chicago, IL',area:'1,300',rooms:'9',beds:'5',baths:'4',featured:true},
+    {img:'house6',price:'$399,000',tag:'For Sale',tagCls:'tag-sale',title:'Penthouse Suite',loc:'Toronto, CA',area:'880',rooms:'5',beds:'2',baths:'2',featured:false}
+];
+const rentData=[
+    {img:'rent1',price:'$6,500/mo',tag:'For Rent',tagCls:'tag-rent',title:'Skyline Apartment',loc:'New York City, NY',area:'850',rooms:'5',beds:'2',baths:'2',featured:false},
+    {img:'rent2',price:'$9,000/mo',tag:'For Rent',tagCls:'tag-rent',title:'Luxury Villa Rental',loc:'Los Angeles, CA',area:'1,200',rooms:'7',beds:'4',baths:'3',featured:true},
+    {img:'rent3',price:'$3,200/mo',tag:'For Rent',tagCls:'tag-rent',title:'Cozy Studio Flat',loc:'Miami, FL',area:'450',rooms:'3',beds:'1',baths:'1',featured:false}
+];
+
+function propCard(p,i){
+    const feat=p.featured?`<span class="tag-featured px-2.5 py-1 rounded-lg text-[11px] font-semibold">Featured</span>`:'';
+    return `<div class="card overflow-hidden fu" style="transition-delay:${(i%3)*0.05}s">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
+            <img src="https://picsum.photos/seed/${p.img}/600/400.jpg" class="prop-img w-full h-full object-cover" alt="" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="prop-overlay absolute inset-0 bg-black/30 flex items-center justify-center gap-2.5">
+                <button class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center hover:bg-brand-500 transition-colors"><i data-lucide="eye" class="w-4 h-4 text-white"></i></button>
+                <button class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center hover:bg-brand-500 transition-colors" onclick="event.stopPropagation();this.querySelector('i').classList.toggle('fill-red-500');this.querySelector('i').classList.toggle('text-red-500');"><i data-lucide="heart" class="w-4 h-4 text-white"></i></button>
+                <button class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center hover:bg-brand-500 transition-colors"><i data-lucide="share-2" class="w-4 h-4 text-white"></i></button>
+            </div>
+            <div class="absolute top-3 left-3 flex gap-1.5"><span class="${p.tagCls} px-2.5 py-1 rounded-lg text-[11px] font-semibold">${p.tag}</span>${feat}</div>
+            <div class="absolute bottom-3 left-3"><span class="text-lg font-semibold text-white">${p.price}</span></div>
+            <button class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center hover:bg-red-500 transition-colors" onclick="this.querySelector('i').classList.toggle('fill-red-500');this.querySelector('i').classList.toggle('text-red-500');"><i data-lucide="heart" class="w-3.5 h-3.5 text-white"></i></button>
+        </div>
+        <div class="p-4 sm:p-5">
+            <h3 class="text-sm font-semibold text-surface-900 mb-1 hover:text-brand-500 transition-colors cursor-pointer">${p.title}</h3>
+            <p class="text-xs text-surface-400 flex items-center gap-1 mb-3"><i data-lucide="map-pin" class="w-3 h-3 text-brand-400"></i>${p.loc}</p>
+            <div class="divider mb-3"></div>
+            <div class="grid grid-cols-4 gap-1 text-center">
+                <div><span class="text-[10px] text-surface-400 block">Area</span><span class="text-xs font-medium text-surface-700">${p.area} sqft</span></div>
+                <div><span class="text-[10px] text-surface-400 block">Rooms</span><span class="text-xs font-medium text-surface-700">${p.rooms}</span></div>
+                <div><span class="text-[10px] text-surface-400 block">Beds</span><span class="text-xs font-medium text-surface-700">${p.beds}</span></div>
+                <div><span class="text-[10px] text-surface-400 block">Baths</span><span class="text-xs font-medium text-surface-700">${p.baths}</span></div>
+            </div>
+        </div>
+    </div>`;
+}
+
+document.getElementById('saleGrid').innerHTML=saleData.map(propCard).join('');
+document.getElementById('rentGrid').innerHTML=rentData.map(propCard).join('');
+lucide.createIcons();
+
+// Navbar scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+    if(window.scrollY>30){nav.style.background='rgba(255,255,255,.92)';nav.style.borderColor='rgba(0,0,0,.06)';nav.style.boxShadow='0 1px 12px rgba(0,0,0,.04)'}
+    else{nav.style.background='rgba(255,255,255,.9)';nav.style.borderColor='transparent';nav.style.boxShadow='none'}
+    document.getElementById('btt').classList.toggle('show',window.scrollY>500);
+});
+
+// Mobile menu
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobMenu').classList.contains('open')?'hidden':''}
+
+// Mobile accordion
+function toggleAcc(btn){const panel=btn.nextElementSibling;const arrow=btn.querySelector('.mob-acc-arrow');panel.classList.toggle('open');arrow.classList.toggle('rot')}
+
+// Tabs
+function switchTab(btn){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function switchMTab(btn,t){document.querySelectorAll('.mtab').forEach(b=>{b.classList.remove('active');b.classList.add('text-surface-400')});btn.classList.add('active');btn.classList.remove('text-surface-400');document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('registerForm').classList.toggle('hidden',t!=='register')}
+
+// Advanced
+function toggleAdv(){document.getElementById('advPanel').classList.toggle('open')}
+
+// Modal
+function openModal(){document.getElementById('loginModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('loginModal').classList.remove('open');document.body.style.overflow=''}
+
+// Toast
+let tt;function showToast(m){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+
+// Scroll animations
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// Counters
+const cObs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){const el=en.target,target=+el.dataset.count,dur=1800,start=performance.now();(function up(now){const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(target*ease).toLocaleString()+'+';if(p<1)requestAnimationFrame(up)})(start);cObs.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+// Escape
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();if(document.getElementById('mobMenu').classList.contains('open'))toggleMob()}});
+</script>
+</body>
+</html>
